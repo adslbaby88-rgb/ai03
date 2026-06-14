@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI解易經｜人工智慧系列 03 ── 運用易經：事業、財富與決策篇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #07080f;
+  --bg2:      #0c0e1a;
+  --card:     #10121f;
+  --card2:    #13162a;
+  --gold:     #c9a456;
+  --gold-lt:  #e2c070;
+  --gold-dk:  #7a6030;
+  --copper:   #b06a2a;
+  --cream:    #ddd4bc;
+  --cream-dk: #9a8f78;
+  --steel:    #4a6898;
+  --jade:     #4a8870;
+  --line:     rgba(201,164,86,.15);
+  --line2:    rgba(201,164,86,.08);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-lt); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 2.8rem;
+  transition: background .4s, border-color .4s;
+}
+nav.scrolled {
+  background: rgba(7,8,15,.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.nav-brand {
+  font-family: 'Noto Serif TC', serif;
+  font-size: .78rem; font-weight: 600;
+  color: var(--gold); letter-spacing: .18em;
+}
+.nav-links { display: flex; gap: 2.2rem; }
+.nav-links a {
+  font-size: .75rem; letter-spacing: .1em;
+  color: var(--cream-dk); transition: color .2s;
+}
+.nav-links a:hover { color: var(--gold-lt); }
+.nav-burger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.nav-burger span { display: block; width: 22px; height: 1px; background: var(--gold); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: var(--bg);
+}
+.hero-field {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 70% at 65% 50%, rgba(100,70,10,.2) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 55% at 20% 40%, rgba(20,30,70,.22) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 40% at 80% 80%, rgba(70,40,80,.12) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line2) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1140px; width: 100%;
+  margin: 0 auto; padding: 9rem 2.8rem 5rem;
+  display: grid; grid-template-columns: 1fr 420px;
+  align-items: center; gap: 5rem;
+}
+.hero-series {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .7rem; letter-spacing: .2em;
+  color: var(--gold); border: 1px solid var(--gold-dk);
+  padding: .32rem 1rem; border-radius: 2rem; margin-bottom: 1.8rem;
+  background: rgba(201,164,86,.06);
+  animation: fadeUp .8s ease both;
+}
+.hero-series-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.hero-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 900; font-size: 4.2rem; line-height: 1.1;
+  color: #ede9e0;
+  animation: fadeUp .9s .12s ease both;
+}
+.hero-title-sub {
+  display: block;
+  font-weight: 300; font-size: 1.4rem;
+  color: var(--gold); letter-spacing: .05em;
+  margin-top: .4rem;
+  animation: fadeUp .9s .22s ease both;
+}
+.hero-tagline {
+  margin: 2rem 0;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.05rem; color: var(--cream-dk);
+  border-left: 2px solid var(--gold-dk);
+  padding-left: 1.1rem; line-height: 1.9;
+  animation: fadeUp .9s .34s ease both;
+}
+.hero-author {
+  font-size: .82rem; letter-spacing: .12em;
+  color: var(--gold-lt); margin-bottom: 2.5rem;
+  animation: fadeUp .9s .44s ease both;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp .9s .54s ease both;
+}
+.btn-gold {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: var(--gold); color: #080500;
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700; font-size: .86rem; letter-spacing: .06em;
+  padding: .8rem 2rem; border-radius: 2rem;
+  border: none; cursor: pointer;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.btn-gold:hover {
+  background: var(--gold-lt); transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201,164,86,.3);
+}
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: transparent; color: var(--cream);
+  font-family: 'Noto Serif TC', serif;
+  font-size: .86rem; letter-spacing: .06em;
+  padding: .8rem 1.8rem; border-radius: 2rem;
+  border: 1px solid rgba(221,212,188,.25);
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { border-color: var(--gold-dk); color: var(--gold); }
+
+/* ── HERO VISUAL: Trigram Wheel ── */
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  animation: fadeIn 1.4s .4s ease both;
+}
+.wheel-wrap {
+  position: relative;
+  width: 380px; height: 380px;
+}
+.wheel-glow {
+  position: absolute; inset: -30px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,164,86,.16) 0%, transparent 65%);
+  animation: pulse 4s ease-in-out infinite;
+}
+.wheel-svg {
+  position: relative; z-index: 2;
+  width: 100%; height: 100%;
+}
+
+/* ── SCENE BAND ── */
+#scenes {
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  overflow: hidden;
+}
+.scenes-track {
+  display: flex;
+}
+.scene-tab {
+  flex: 1;
+  padding: 2rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  border-right: 1px solid var(--line);
+  transition: background .25s;
+  position: relative;
+}
+.scene-tab:last-child { border-right: none; }
+.scene-tab.active,
+.scene-tab:hover { background: rgba(201,164,86,.07); }
+.scene-tab.active::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--gold-dk), var(--gold));
+}
+.scene-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+.scene-label {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1rem; font-weight: 700; color: var(--white);
+  margin-bottom: .3rem;
+}
+.scene-en {
+  font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold-dk);
+}
+
+/* ── QUOTE ── */
+#quote {
+  padding: 5rem 2.8rem;
+  text-align: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.quote-text {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.5rem; font-weight: 400;
+  color: #ede9e0; line-height: 1.9;
+  max-width: 720px; margin: 0 auto;
+}
+.quote-mark { color: var(--gold-dk); }
+.quote-attr {
+  margin-top: 1.5rem;
+  font-size: .78rem; color: var(--cream-dk); letter-spacing: .15em;
+}
+
+/* ── SHARED SECTION ── */
+.section { padding: 6.5rem 2.8rem; }
+.section-inner { max-width: 1080px; margin: 0 auto; }
+.section-label {
+  font-size: .68rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .7rem;
+}
+.section-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700; font-size: 2.1rem; line-height: 1.3;
+  color: #ede9e0; margin-bottom: 1rem;
+}
+.section-lead {
+  font-size: .95rem; color: var(--cream-dk);
+  max-width: 580px; line-height: 2; margin-bottom: 3.5rem;
+}
+
+/* ── CONTEXT: Book position ── */
+#context { background: var(--bg); }
+.trilogy-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: .4rem; overflow: hidden;
+  margin-bottom: 3rem;
+}
+.trilogy-cell {
+  background: var(--card); padding: 2rem 1.8rem;
+  position: relative;
+}
+.trilogy-cell.active {
+  background: rgba(201,164,86,.06);
+}
+.trilogy-num {
+  font-size: .66rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold-dk); margin-bottom: .5rem;
+}
+.trilogy-badge {
+  display: inline-block;
+  background: var(--gold); color: #080500;
+  font-size: .62rem; font-weight: 700; letter-spacing: .08em;
+  padding: .18rem .7rem; border-radius: 2rem; margin-bottom: .8rem;
+}
+.trilogy-cell-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700; font-size: 1.2rem;
+  color: #ede9e0; margin-bottom: .6rem;
+}
+.trilogy-cell-desc {
+  font-size: .83rem; color: var(--cream-dk); line-height: 1.9;
+}
+.trilogy-books {
+  margin-top: 1rem; padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: .78rem; color: var(--cream-dk);
+}
+.trilogy-cell .active-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--gold-dk), var(--gold));
+}
+
+/* ── CHAPTERS accordion ── */
+#chapters { background: var(--bg2); border-top: 1px solid var(--line); }
+.ch-list { list-style: none; }
+.ch-item { border-bottom: 1px solid var(--line); }
+.ch-btn {
+  width: 100%; display: flex; align-items: flex-start; gap: 1.6rem;
+  padding: 1.7rem 0; cursor: pointer;
+  background: none; border: none; text-align: left; color: inherit;
+}
+.ch-btn:hover .ch-title { color: var(--gold-lt); }
+.ch-num {
+  min-width: 3rem; padding-top: .1rem;
+  font-family: 'Noto Serif TC', serif;
+  font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+  color: var(--gold-dk);
+}
+.ch-hexagram {
+  min-width: 28px; padding-top: .28rem;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.h-line { height: 2px; border-radius: 1px; background: var(--gold-dk); width: 100%; }
+.h-broken {
+  display: flex; gap: 3px;
+}
+.h-broken span {
+  height: 2px; border-radius: 1px; background: var(--gold-dk); flex: 1;
+}
+.ch-body-wrap { flex: 1; }
+.ch-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 600; font-size: 1.08rem; color: #ede9e0;
+  margin-bottom: .3rem; transition: color .2s;
+}
+.ch-hint { font-size: .8rem; color: var(--cream-dk); line-height: 1.7; }
+.ch-chevron {
+  padding-top: .12rem; color: var(--gold-dk); font-size: .78rem;
+  transition: transform .3s; flex-shrink: 0;
+}
+.ch-item.open .ch-chevron { transform: rotate(90deg); }
+.ch-expand {
+  max-height: 0; overflow: hidden;
+  transition: max-height .42s ease, padding .3s;
+  padding-left: 4.6rem;
+}
+.ch-item.open .ch-expand {
+  max-height: 700px; padding-bottom: 2rem;
+}
+.ch-content {
+  font-size: .88rem; color: var(--cream-dk); line-height: 2.05;
+  border-left: 1px solid var(--gold-dk); padding-left: 1.2rem;
+}
+.ch-content p + p { margin-top: .8rem; }
+.ch-tags {
+  display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem;
+}
+.ch-tag {
+  font-size: .7rem; color: var(--gold-dk);
+  border: 1px solid var(--gold-dk);
+  border-radius: 2rem; padding: .18rem .7rem;
+  background: rgba(201,164,86,.05);
+}
+
+/* ── 16 HEXAGRAMS GRID ── */
+#hexagrams { background: var(--bg); border-top: 1px solid var(--line); }
+.hex16-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.hex16-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .4rem; padding: 1.4rem 1.2rem;
+  transition: border-color .25s, transform .25s;
+  cursor: default;
+  position: relative; overflow: hidden;
+}
+.hex16-card:hover { border-color: rgba(201,164,86,.35); transform: translateY(-3px); }
+.hex16-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dk), transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.hex16-card:hover::before { opacity: 1; }
+.hex16-index {
+  font-size: .62rem; letter-spacing: .15em; color: var(--gold-dk);
+  margin-bottom: .6rem;
+}
+.hex16-glyph {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 2rem; color: var(--gold); font-weight: 900;
+  margin-bottom: .3rem; line-height: 1;
+}
+.hex16-name {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700; font-size: 1.05rem; color: #ede9e0;
+  margin-bottom: .25rem;
+}
+.hex16-key {
+  font-size: .68rem; letter-spacing: .12em; color: var(--gold-dk);
+  margin-bottom: .5rem;
+}
+.hex16-career, .hex16-wealth {
+  font-size: .76rem; color: var(--cream-dk); line-height: 1.7;
+  display: flex; gap: .4rem; align-items: flex-start;
+}
+.hex16-career { margin-bottom: .25rem; }
+.hex16-label {
+  font-size: .62rem; color: var(--gold-dk); flex-shrink: 0;
+  padding-top: .05rem; letter-spacing: .08em;
+}
+.hex16-motto {
+  margin-top: .8rem; padding-top: .8rem;
+  border-top: 1px solid var(--line);
+  font-size: .78rem; color: var(--cream-dk);
+  font-family: 'Noto Serif TC', serif; font-style: italic;
+}
+
+/* ── LEADERSHIP COMPARE ── */
+#leadership { background: var(--bg2); border-top: 1px solid var(--line); }
+.vs-grid {
+  display: grid; grid-template-columns: 1fr 60px 1fr;
+  gap: 1.5rem; align-items: start; margin-top: 3rem;
+}
+.vs-col {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: .4rem; padding: 2rem;
+}
+.vs-col-label {
+  font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .6rem;
+}
+.vs-col-glyph {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 2.2rem; color: var(--gold); font-weight: 900;
+  margin-bottom: .3rem; line-height: 1;
+}
+.vs-col-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700; font-size: 1.3rem; color: #ede9e0;
+  margin-bottom: 1.2rem;
+}
+.vs-rows { list-style: none; }
+.vs-row {
+  display: flex; flex-direction: column;
+  padding: .7rem 0; border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+}
+.vs-row:last-child { border-bottom: none; }
+.vs-row-label {
+  font-size: .65rem; letter-spacing: .15em; color: var(--gold-dk);
+  margin-bottom: .2rem;
+}
+.vs-row-val { color: var(--cream); line-height: 1.7; }
+.vs-row-risk { color: var(--copper); font-size: .78rem; margin-top: .2rem; }
+.vs-center {
+  display: flex; align-items: center; justify-content: center;
+  padding-top: 6rem;
+}
+.vs-x {
+  width: 52px; height: 52px;
+  border: 1px solid var(--gold-dk); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.4rem; color: var(--gold);
+}
+
+/* ── STARTUP 3 STAGES ── */
+#startup { background: var(--bg); border-top: 1px solid var(--line); }
+.stage-track {
+  display: flex; gap: 0; margin-top: 3rem;
+  border: 1px solid var(--line); border-radius: .4rem; overflow: hidden;
+}
+.stage-cell {
+  flex: 1; background: var(--card); padding: 2.2rem 1.8rem;
+  border-right: 1px solid var(--line); position: relative;
+}
+.stage-cell:last-child { border-right: none; }
+.stage-num {
+  font-size: .65rem; letter-spacing: .2em; color: var(--gold-dk);
+  margin-bottom: .6rem; text-transform: uppercase;
+}
+.stage-glyph {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 2.4rem; color: var(--gold); margin-bottom: .4rem; line-height: 1;
+}
+.stage-name {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700; font-size: 1.2rem; color: #ede9e0;
+  margin-bottom: .3rem;
+}
+.stage-focus {
+  font-size: .72rem; letter-spacing: .1em; color: var(--gold-dk);
+  margin-bottom: 1rem;
+}
+.stage-items { list-style: none; }
+.stage-items li {
+  font-size: .82rem; color: var(--cream-dk); padding: .35rem 0;
+  border-bottom: 1px solid var(--line2);
+  display: flex; gap: .5rem; align-items: baseline;
+}
+.stage-items li:last-child { border-bottom: none; }
+.stage-items li::before { content: '▸'; color: var(--gold-dk); flex-shrink: 0; }
+.stage-risk {
+  margin-top: 1rem; padding: .6rem .8rem;
+  background: rgba(176,106,42,.1);
+  border: 1px solid rgba(176,106,42,.25);
+  border-radius: .3rem;
+  font-size: .75rem; color: var(--copper);
+}
+.stage-risk-label {
+  font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--copper); margin-bottom: .3rem;
+}
+
+/* ── AI PROMPTS ── */
+#prompts { background: var(--bg2); border-top: 1px solid var(--line); }
+.prompts-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.prompt-group {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: .4rem; padding: 1.6rem;
+}
+.prompt-group-title {
+  font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold-dk); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.prompt-group-icon { font-size: 1rem; }
+.prompt-list { list-style: none; }
+.prompt-list li {
+  font-size: .82rem; color: var(--cream-dk); padding: .45rem 0;
+  border-bottom: 1px solid var(--line2);
+  display: flex; align-items: flex-start; gap: .5rem;
+}
+.prompt-list li:last-child { border-bottom: none; }
+.prompt-list li::before { content: '？'; color: var(--gold-dk); flex-shrink: 0; font-size: .75rem; padding-top: .05rem; }
+
+/* ── AUTHOR ── */
+#author { background: var(--bg); border-top: 1px solid var(--line); }
+.author-grid {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 3.5rem; align-items: start;
+}
+.author-mark {
+  width: 200px; height: 200px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: .4rem;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .4rem;
+}
+.author-mark-char {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 3.8rem; font-weight: 900;
+  color: var(--gold); opacity: .85; line-height: 1;
+}
+.author-mark-sub {
+  font-size: .75rem; color: var(--cream-dk); letter-spacing: .2em;
+}
+.author-name {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 900; font-size: 1.9rem; color: #ede9e0;
+  margin-bottom: .3rem;
+}
+.author-meta {
+  font-size: .78rem; color: var(--gold-dk); letter-spacing: .1em;
+  margin-bottom: 1.4rem;
+}
+.author-bio { font-size: .9rem; color: var(--cream-dk); line-height: 2.05; }
+.author-bio p + p { margin-top: .9rem; }
+.author-works {
+  margin-top: 1.4rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.author-works-label {
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold-dk); margin-bottom: .8rem;
+}
+.works-cloud { display: flex; flex-wrap: wrap; gap: .4rem; }
+.work-tag {
+  background: rgba(201,164,86,.07);
+  border: 1px solid var(--gold-dk);
+  border-radius: 2rem; padding: .22rem .75rem;
+  font-size: .73rem; color: var(--cream-dk);
+  font-family: 'Noto Serif TC', serif;
+}
+
+/* ── CTA ── */
+#cta {
+  padding: 7rem 2.8rem;
+  text-align: center;
+  background: var(--bg2); border-top: 1px solid var(--line);
+}
+.cta-eyebrow {
+  font-size: .7rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold-dk); margin-bottom: 1.2rem;
+}
+.cta-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 900; font-size: 2.4rem; color: #ede9e0;
+  margin-bottom: .8rem; line-height: 1.3;
+}
+.cta-sub { color: var(--cream-dk); margin-bottom: 2.8rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg); border-top: 1px solid var(--line);
+  padding: 3.5rem 2.8rem 2rem;
+}
+.footer-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 3rem;
+}
+.footer-brand {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--gold);
+  margin-bottom: .7rem;
+}
+.footer-tagline { font-size: .8rem; color: var(--cream-dk); line-height: 1.9; }
+.footer-col-label {
+  font-size: .66rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold-dk); margin-bottom: .9rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: .4rem; }
+.footer-links a { font-size: .8rem; color: var(--cream-dk); transition: color .2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1080px; margin: 2rem auto 0;
+  padding-top: 1.5rem; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .6rem;
+  font-size: .73rem; color: var(--cream-dk);
+}
+.footer-series {
+  font-family: 'Noto Serif TC', serif;
+  font-size: .75rem; color: var(--gold-dk); letter-spacing: .22em;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .72s ease, transform .72s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: .7; transform: scale(1); }
+  50%       { opacity: 1; transform: scale(1.05); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes spinR {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
+  .hero-tagline { border-left: none; border-top: 1px solid var(--gold-dk); padding: 1rem 0 0; }
+  .hero-btns { justify-content: center; }
+  .hero-visual { order: -1; }
+  .wheel-wrap { width: 260px; height: 260px; }
+  .trilogy-row { grid-template-columns: 1fr; }
+  .hex16-grid { grid-template-columns: repeat(2, 1fr); }
+  .vs-grid { grid-template-columns: 1fr; }
+  .vs-center { padding-top: 0; padding-bottom: 1rem; }
+  .stage-track { flex-direction: column; }
+  .stage-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .stage-cell:last-child { border-bottom: none; }
+  .prompts-grid { grid-template-columns: 1fr; }
+  .author-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .scenes-track { flex-direction: column; }
+  .scene-tab { border-right: none; border-bottom: 1px solid var(--line); }
+  nav.open .nav-links {
+    display: flex; flex-direction: column; gap: 1.4rem;
+    position: fixed; inset: 0;
+    background: rgba(7,8,15,.97);
+    align-items: center; justify-content: center;
+    z-index: 199; font-size: 1.1rem;
+  }
+}
+@media (max-width: 580px) {
+  .hero-title { font-size: 2.8rem; }
+  .section { padding: 4rem 1.5rem; }
+  .hex16-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 1rem 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="nav-brand">AI解易經｜人工智慧系列 03</div>
+  <div class="nav-links">
+    <a href="#context">本冊定位</a>
+    <a href="#chapters">章節</a>
+    <a href="#hexagrams">十六卦</a>
+    <a href="#leadership">乾坤領導</a>
+    <a href="#startup">創業三階</a>
+    <a href="#prompts">AI指令</a>
+    <a href="#author">作者</a>
+  </div>
+  <div class="nav-burger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-field"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+
+    <div class="hero-text">
+      <div class="hero-series">
+        <span class="hero-series-dot"></span>
+        AI解易經｜人工智慧系列 03
+      </div>
+      <h1 class="hero-title">
+        運用易經
+        <span class="hero-title-sub">事業、財富與決策篇</span>
+      </h1>
+      <div class="hero-tagline">
+        當你理解變化之後，你要如何行動？<br>
+        看不清自己正站在哪裡，才是決策最大的困難。
+      </div>
+      <p class="hero-author">陳易生 著</p>
+      <div class="hero-btns">
+        <a href="#chapters" class="btn-gold">探索七章 →</a>
+        <a href="#hexagrams" class="btn-ghost">十六卦精華</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="wheel-wrap">
+        <div class="wheel-glow"></div>
+        <!-- Trigram Wheel SVG -->
+        <svg class="wheel-svg" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer ring -->
+          <circle cx="190" cy="190" r="180" stroke="rgba(201,164,86,.12)" stroke-width="1"/>
+          <circle cx="190" cy="190" r="140" stroke="rgba(201,164,86,.08)" stroke-width="1"/>
+
+          <!-- 8 Trigram segments as arcs (simplified as lines from center) -->
+          <g stroke="rgba(201,164,86,.18)" stroke-width="1">
+            <line x1="190" y1="50" x2="190" y2="190"/>
+            <line x1="289.5" y1="90.5" x2="190" y2="190"/>
+            <line x1="330" y1="190" x2="190" y2="190"/>
+            <line x1="289.5" y1="289.5" x2="190" y2="190"/>
+            <line x1="190" y1="330" x2="190" y2="190"/>
+            <line x1="90.5" y1="289.5" x2="190" y2="190"/>
+            <line x1="50" y1="190" x2="190" y2="190"/>
+            <line x1="90.5" y1="90.5" x2="190" y2="190"/>
+          </g>
+
+          <!-- Trigram glyphs, 8 positions -->
+          <!-- 乾 ☰ top -->
+          <text x="190" y="32" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".85">☰</text>
+          <!-- 兌 ☱ upper-right -->
+          <text x="293" y="76" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".75">☱</text>
+          <!-- 離 ☲ right -->
+          <text x="345" y="196" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".75">☲</text>
+          <!-- 震 ☳ lower-right -->
+          <text x="295" y="316" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".75">☳</text>
+          <!-- 坤 ☷ bottom -->
+          <text x="190" y="358" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".85">☷</text>
+          <!-- 巽 ☴ lower-left -->
+          <text x="88" y="316" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".75">☴</text>
+          <!-- 坎 ☵ left -->
+          <text x="36" y="196" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".75">☵</text>
+          <!-- 艮 ☶ upper-left -->
+          <text x="88" y="76" text-anchor="middle" font-family="serif" font-size="18" fill="#c9a456" opacity=".75">☶</text>
+
+          <!-- Center circle -->
+          <circle cx="190" cy="190" r="54" stroke="rgba(201,164,86,.2)" stroke-width="1" fill="rgba(201,164,86,.04)"/>
+          <!-- Center text -->
+          <text x="190" y="182" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="22" font-weight="900" fill="#c9a456" opacity=".9">運用</text>
+          <text x="190" y="208" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="11" fill="rgba(201,164,86,.6)" letter-spacing="4">易經</text>
+
+          <!-- Slow spinning outer ring markers -->
+          <g style="transform-origin:190px 190px; animation: spin 30s linear infinite;">
+            <circle cx="190" cy="12" r="2.5" fill="rgba(201,164,86,.4)"/>
+            <circle cx="190" cy="368" r="2.5" fill="rgba(201,164,86,.4)"/>
+            <circle cx="12" cy="190" r="2.5" fill="rgba(201,164,86,.4)"/>
+            <circle cx="368" cy="190" r="2.5" fill="rgba(201,164,86,.4)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 3 SCENES ── -->
+<div id="scenes">
+  <div class="scenes-track">
+    <div class="scene-tab active">
+      <div class="scene-icon">⚡</div>
+      <div class="scene-label">事業</div>
+      <div class="scene-en">Career</div>
+    </div>
+    <div class="scene-tab">
+      <div class="scene-icon">◈</div>
+      <div class="scene-label">財富</div>
+      <div class="scene-en">Wealth</div>
+    </div>
+    <div class="scene-tab">
+      <div class="scene-icon">⊕</div>
+      <div class="scene-label">決策</div>
+      <div class="scene-en">Decision</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUOTE ── -->
+<div id="quote">
+  <p class="quote-text reveal">
+    真正高明的決策者，從來不是因為知道未來，<br>
+    而是因為能看見變化正在發生。
+  </p>
+  <p class="quote-attr reveal">── 陳易生，《AI解易經》系列03 序言</p>
+</div>
+
+<!-- ── SERIES CONTEXT ── -->
+<section class="section" id="context">
+  <div class="section-inner">
+    <div class="section-label reveal">系列定位</div>
+    <h2 class="section-title reveal">從理解走向行動</h2>
+    <p class="section-lead reveal">三冊各自回答一個核心問題，構成完整的認知-行動路徑。本冊回答最關鍵的一問：理解變化之後，你要如何行動？</p>
+
+    <div class="trilogy-row reveal">
+      <div class="trilogy-cell">
+        <div class="trilogy-num">系列 01</div>
+        <div class="trilogy-cell-title">理解易經</div>
+        <p class="trilogy-cell-desc">《易經》是什麼？建立陰陽、八卦、六十四卦的完整認知框架。</p>
+        <div class="trilogy-books">回答：易經是什麼</div>
+      </div>
+      <div class="trilogy-cell">
+        <div class="trilogy-num">系列 02</div>
+        <div class="trilogy-cell-title">變爻與動態解讀</div>
+        <p class="trilogy-cell-desc">世界如何改變？掌握變爻動態解讀，理解系統轉折的邏輯。</p>
+        <div class="trilogy-books">回答：世界如何改變</div>
+      </div>
+      <div class="trilogy-cell active">
+        <div class="active-bar"></div>
+        <div class="trilogy-num">系列 03</div>
+        <span class="trilogy-badge">現正閱讀</span>
+        <div class="trilogy-cell-title">運用易經</div>
+        <p class="trilogy-cell-desc">當你理解變化之後，如何行動？帶入事業、財富、決策三大人生場域。</p>
+        <div class="trilogy-books" style="color:var(--gold)">回答：理解後如何行動</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHAPTERS ── -->
+<section class="section" id="chapters">
+  <div class="section-inner">
+    <div class="section-label reveal">本冊目錄</div>
+    <h2 class="section-title reveal">七章完整架構</h2>
+    <p class="section-lead reveal">從最高層次的領導哲學開始，逐步進入創業、職場、財富，最終以 AI 完整示範解卦流程。</p>
+
+    <ul class="ch-list reveal">
+
+      <li class="ch-item open">
+        <button class="ch-btn" onclick="toggleCh(this)">
+          <span class="ch-num">第一章</span>
+          <div class="ch-hexagram">
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+          </div>
+          <div class="ch-body-wrap">
+            <div class="ch-title">領導者的乾坤智慧</div>
+            <div class="ch-hint">從推進力與承載力，重新定義何謂真正的領導</div>
+          </div>
+          <span class="ch-chevron">▶</span>
+        </button>
+        <div class="ch-expand">
+          <div class="ch-content">
+            <p>在整部《易經》六十四卦中，最具「領導哲學」意義的兩卦，必然是乾與坤。AI解易經不把兩者視為性格，而是兩種不同的系統治理模式：乾是持續推進系統向前運行的能力，坤是讓系統在高壓中保持結構穩定的承載力。</p>
+            <p>大多數組織問題，本質都不是能力問題，而是乾坤比例錯誤。過乾則擴張過快崩盤，過坤則穩定卻停滯。真正成熟的領導者，是能讓系統長期不失衡的人。</p>
+            <div class="ch-tags">
+              <span class="ch-tag">乾卦：系統推進力</span>
+              <span class="ch-tag">坤卦：系統承載力</span>
+              <span class="ch-tag">乾坤雙引擎</span>
+              <span class="ch-tag">AI時代的系統調度</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="ch-item">
+        <button class="ch-btn" onclick="toggleCh(this)">
+          <span class="ch-num">第二章</span>
+          <div class="ch-hexagram">
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+          </div>
+          <div class="ch-body-wrap">
+            <div class="ch-title">創業者的屯卦智慧</div>
+            <div class="ch-hint">幾乎所有創業的第一階段，都活在屯卦之中</div>
+          </div>
+          <span class="ch-chevron">▶</span>
+        </button>
+        <div class="ch-expand">
+          <div class="ch-content">
+            <p>屯卦不是困難，而是「系統尚未生成」。多數創業者在屯卦階段犯的致命錯誤，是把不穩定解讀為做錯了——但屯卦的本質是：還沒完成。</p>
+            <p>屯卦三大結構特徵：能量存在但沒有路徑；問題密集但沒有標準答案；資源有限且每一步都消耗。創業者的正確心法：不是突破困難，而是在混亂中建立最小可用結構。</p>
+            <div class="ch-tags">
+              <span class="ch-tag">屯卦：系統生成期</span>
+              <span class="ch-tag">最小可用結構</span>
+              <span class="ch-tag">創業期錯誤診斷</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="ch-item">
+        <button class="ch-btn" onclick="toggleCh(this)">
+          <span class="ch-num">第三章</span>
+          <div class="ch-hexagram">
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+          </div>
+          <div class="ch-body-wrap">
+            <div class="ch-title">需卦與訟卦：等待時機 vs 正面衝突</div>
+            <div class="ch-hint">不動是為了避免錯動；衝突不是情緒，是結構問題</div>
+          </div>
+          <span class="ch-chevron">▶</span>
+        </button>
+        <div class="ch-expand">
+          <div class="ch-content">
+            <p>需卦代表條件尚未成熟前的等待狀態——這不是消極，而是對局勢的精確判斷。真正的等待，是為了在正確時機進場。</p>
+            <p>訟卦則是資源或權責結構出現衝突。衝突本質不是情緒問題，而是制度失衡、邊界不清所引發的結構問題。以易經眼光看訟：先看衝突來源，再看化解路徑。</p>
+            <div class="ch-tags">
+              <span class="ch-tag">需卦：時機判斷</span>
+              <span class="ch-tag">訟卦：結構衝突</span>
+              <span class="ch-tag">進場時機模型</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="ch-item">
+        <button class="ch-btn" onclick="toggleCh(this)">
+          <span class="ch-num">第四章</span>
+          <div class="ch-hexagram">
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+          </div>
+          <div class="ch-body-wrap">
+            <div class="ch-title">師卦：組織管理與用人之道</div>
+            <div class="ch-hint">沒有系統，就沒有擴張；師卦是規模化能力的核心</div>
+          </div>
+          <span class="ch-chevron">▶</span>
+        </button>
+        <div class="ch-expand">
+          <div class="ch-content">
+            <p>師卦的本質是「有紀律的集體行動」。它不是關於個人能力，而是關於如何讓一群人在統一結構下產生合力。管理的核心：建立規則，讓系統自我運行。</p>
+            <p>從師卦看組織：誰是「將」（執行力）、誰是「帥」（戰略力）、誰是「民」（執行層）。人才配置不是找最強的人，而是找位置對的人。</p>
+            <div class="ch-tags">
+              <span class="ch-tag">師卦：組織結構</span>
+              <span class="ch-tag">用人之道</span>
+              <span class="ch-tag">規模化能力</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="ch-item">
+        <button class="ch-btn" onclick="toggleCh(this)">
+          <span class="ch-num">第五章</span>
+          <div class="ch-hexagram">
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+          </div>
+          <div class="ch-body-wrap">
+            <div class="ch-title">謙卦、隨卦、臨卦：三種職場進化策略</div>
+            <div class="ch-hint">先活下來，再跟對趨勢，最後找到切入時機</div>
+          </div>
+          <span class="ch-chevron">▶</span>
+        </button>
+        <div class="ch-expand">
+          <div class="ch-content">
+            <p>謙卦：潛伏期的低風險成長策略。在能力與機會尚未對齊前，以謙遜姿態持續積累，不求快速顯現，而求穩定的結構基礎。</p>
+            <p>隨卦：趨勢進入點的判斷。成功不是靠衝刺，而是站在正確的風向上。隨卦告訴你：何時跟進，如何辨別主流與泡沫。臨卦：介入市場或組織的關鍵時機——時機比能力更關鍵。</p>
+            <div class="ch-tags">
+              <span class="ch-tag">謙卦：保守積累</span>
+              <span class="ch-tag">隨卦：順勢而為</span>
+              <span class="ch-tag">臨卦：進場介入</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="ch-item">
+        <button class="ch-btn" onclick="toggleCh(this)">
+          <span class="ch-num">第六章</span>
+          <div class="ch-hexagram">
+            <div class="h-line"></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+          </div>
+          <div class="ch-body-wrap">
+            <div class="ch-title">財富卦組：益、損、豐、旅深度解析</div>
+            <div class="ch-hint">有損才有更大增長；高峰之後通常不是更高，而是轉折</div>
+          </div>
+          <span class="ch-chevron">▶</span>
+        </button>
+        <div class="ch-expand">
+          <div class="ch-content">
+            <p>益卦：增長來自效率，不只是努力。資源放大期最需要的不是更多投入，而是提升每一份投入的轉化率。損卦：結構優化的代價。有些事必須放棄，才能讓系統重新輕盈。</p>
+            <p>豐卦：高峰期的風險集中警示。越是影響力頂峰，越要預見轉折。旅卦：流動與不確定中的短期機會——不穩定就是機會密度最高的時刻。</p>
+            <div class="ch-tags">
+              <span class="ch-tag">益卦：效率增長</span>
+              <span class="ch-tag">損卦：結構優化</span>
+              <span class="ch-tag">豐卦：高峰風險</span>
+              <span class="ch-tag">旅卦：流動機會</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="ch-item">
+        <button class="ch-btn" onclick="toggleCh(this)">
+          <span class="ch-num">第七章</span>
+          <div class="ch-hexagram">
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+            <div class="h-line"></div>
+            <div class="h-broken"><span></span><span></span></div>
+          </div>
+          <div class="ch-body-wrap">
+            <div class="ch-title">AI 解卦在三大職場場景的完整示範</div>
+            <div class="ch-hint">從問題到卦象到行動建議——AI解卦的完整五步驟</div>
+          </div>
+          <span class="ch-chevron">▶</span>
+        </button>
+        <div class="ch-expand">
+          <div class="ch-content">
+            <p>本章以職場求職、創業決策、投資評估三大場景，完整示範如何用 AI 進行解卦——從問題定義、起卦、卦象解讀、變爻分析，到最終行動建議的五步驟流程。</p>
+            <p>核心理念：AI 解卦不是讓你做「正確選擇」，而是降低錯誤決策的機率——幫助你避免在錯誤結構中做了正確行動。</p>
+            <div class="ch-tags">
+              <span class="ch-tag">AI解卦五步驟</span>
+              <span class="ch-tag">職場完整示範</span>
+              <span class="ch-tag">創業場景</span>
+              <span class="ch-tag">投資評估</span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- ── 16 HEXAGRAMS ── -->
+<section class="section" id="hexagrams">
+  <div class="section-inner">
+    <div class="section-label reveal">附錄一</div>
+    <h2 class="section-title reveal">事業財富十六卦精華解析</h2>
+    <p class="section-lead reveal">從乾坤創建到未濟開放，十六個最關鍵的卦象，對應職場與財富的完整生命週期。</p>
+    <div class="hex16-grid reveal">
+
+      <div class="hex16-card">
+        <div class="hex16-index">① 乾卦 ☰</div>
+        <div class="hex16-name">創始與領導</div>
+        <div class="hex16-key">主導 · 啟動 · 決策權</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>領導者形成期</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>資源創造能力</div>
+        <div class="hex16-motto">能不能掌握方向，比努力更重要</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">② 坤卦 ☷</div>
+        <div class="hex16-name">承載與執行</div>
+        <div class="hex16-key">配合 · 穩定 · 承接</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>穩定系統支撐者</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>現金流穩定性</div>
+        <div class="hex16-motto">成功不是衝出去，而是接得住</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">③ 屯卦</div>
+        <div class="hex16-name">創業初期困難</div>
+        <div class="hex16-key">混亂 · 破土 · 起步</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>系統未成形</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>高風險投資期</div>
+        <div class="hex16-motto">所有開始都不是順的</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">④ 需卦</div>
+        <div class="hex16-name">等待條件成熟</div>
+        <div class="hex16-key">延遲 · 準備 · 觀察</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>尚未進場時機</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>風險過高期</div>
+        <div class="hex16-motto">不動，是為了避免錯動</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑤ 訟卦</div>
+        <div class="hex16-name">資源與權責衝突</div>
+        <div class="hex16-key">爭議 · 對立 · 訴訟</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>制度失衡</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>合約與權益風險</div>
+        <div class="hex16-motto">衝突不是情緒，是結構問題</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑥ 師卦</div>
+        <div class="hex16-name">組織與管理</div>
+        <div class="hex16-key">團隊 · 制度 · 秩序</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>管理能力建立</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>規模化能力</div>
+        <div class="hex16-motto">沒有系統，就沒有擴張</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑦ 謙卦</div>
+        <div class="hex16-name">低風險成長</div>
+        <div class="hex16-key">內斂 · 保守 · 穩定</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>潛伏期成長</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>風險控制</div>
+        <div class="hex16-motto">先活下來，再談發展</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑧ 隨卦</div>
+        <div class="hex16-name">順勢進入系統</div>
+        <div class="hex16-key">趨勢 · 流動 · 進入</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>跟對方向</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>市場進入點</div>
+        <div class="hex16-motto">成功是站在對的風向上</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑨ 臨卦</div>
+        <div class="hex16-name">進場與介入</div>
+        <div class="hex16-key">切入 · 參與 · 影響</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>進入核心圈</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>收益放大期</div>
+        <div class="hex16-motto">時機比能力更關鍵</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑩ 益卦</div>
+        <div class="hex16-name">增長與擴張</div>
+        <div class="hex16-key">成長 · 加速 · 放大</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>能力被放大</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>收益成長期</div>
+        <div class="hex16-motto">成長來自效率，不只是努力</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑪ 損卦</div>
+        <div class="hex16-name">結構優化與代價</div>
+        <div class="hex16-key">調整 · 犧牲 · 重組</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>組織瘦身</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>資源再分配</div>
+        <div class="hex16-motto">有損，才有更大的增長</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑫ 豐卦</div>
+        <div class="hex16-name">高峰與風險集中</div>
+        <div class="hex16-key">高點 · 集中 · 過熱</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>影響力峰值</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>市場高點</div>
+        <div class="hex16-motto">高峰之後，通常是轉折</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑬ 旅卦</div>
+        <div class="hex16-name">流動與不確定</div>
+        <div class="hex16-key">移動 · 變動 · 機會</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>環境變動期</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>短期機會市場</div>
+        <div class="hex16-motto">不穩定，就是機會密度</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑭ 革卦</div>
+        <div class="hex16-name">變革與重組</div>
+        <div class="hex16-key">改革 · 轉型 · 斷裂</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>系統重建</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>產業轉折</div>
+        <div class="hex16-motto">不改變，就被改變</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑮ 鼎卦</div>
+        <div class="hex16-name">重建與穩定新秩序</div>
+        <div class="hex16-key">重構 · 制度化 · 成熟</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>新系統建立</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>長期穩定結構</div>
+        <div class="hex16-motto">革之後，才有鼎</div>
+      </div>
+
+      <div class="hex16-card">
+        <div class="hex16-index">⑯ 未濟卦</div>
+        <div class="hex16-name">未完成的開放系統</div>
+        <div class="hex16-key">未完 · 延續 · 開放</div>
+        <div class="hex16-career"><span class="hex16-label">事業</span>持續演化</div>
+        <div class="hex16-wealth"><span class="hex16-label">財富</span>未定型機會</div>
+        <div class="hex16-motto">完成不是結束，未完成才是常態</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── LEADERSHIP ── -->
+<section class="section" id="leadership">
+  <div class="section-inner">
+    <div class="section-label reveal">第一章深度</div>
+    <h2 class="section-title reveal">乾坤領導：推進力 vs 承載力</h2>
+    <p class="section-lead reveal">五個維度的系統性比較，揭示兩種截然不同的治理邏輯——以及為何最終必須「乾坤並用」。</p>
+    <div class="vs-grid reveal">
+      <div class="vs-col">
+        <div class="vs-col-label">乾卦型</div>
+        <div class="vs-col-glyph">☰</div>
+        <div class="vs-col-title">天行健式領導</div>
+        <ul class="vs-rows">
+          <li class="vs-row">
+            <span class="vs-row-label">核心哲學</span>
+            <span class="vs-row-val">自強不息，以剛健意志帶領系統向前突破</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">領導定位</span>
+            <span class="vs-row-val">開路先鋒、破局者；打破僵局，衝刺業績</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">決策風格</span>
+            <span class="vs-row-val">速戰速決，在資訊不全時依然敢於押注</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">最佳場景</span>
+            <span class="vs-row-val">新創開拓期、市場危機、大刀闊斧改革期</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">潛在風險</span>
+            <span class="vs-row-risk">油門踩過緊→組織過勞，一人獨斷→系統崩盤</span>
+          </li>
+        </ul>
+      </div>
+      <div class="vs-center">
+        <div class="vs-x">乾<br>坤</div>
+      </div>
+      <div class="vs-col">
+        <div class="vs-col-label">坤卦型</div>
+        <div class="vs-col-glyph">☷</div>
+        <div class="vs-col-title">厚德載物式領導</div>
+        <ul class="vs-rows">
+          <li class="vs-row">
+            <span class="vs-row-label">核心哲學</span>
+            <span class="vs-row-val">厚德載物，以廣闊包容力在後方托舉系統</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">領導定位</span>
+            <span class="vs-row-val">守成者、守護者；穩定軍心，整合內部資源</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">決策風格</span>
+            <span class="vs-row-val">廣納百川，花時間傾聽，串聯各方達成共識</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">最佳場景</span>
+            <span class="vs-row-val">組織成熟期、跨部門整合、凝聚文化階段</span>
+          </li>
+          <li class="vs-row">
+            <span class="vs-row-label">潛在風險</span>
+            <span class="vs-row-risk">過於顧及和諧→官僚文化，反應太慢→錯失先機</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:2rem; font-family:'Noto Serif TC',serif; font-size:.9rem; color:var(--cream-dk); text-align:center; padding: 1.2rem; border: 1px solid var(--line); border-radius:.4rem; background: rgba(201,164,86,.04);">
+      真正厲害的領導者懂得「乾坤並用」——在需要突破時展現乾卦的決斷，在需要守成時發揮坤卦的承載。
+    </p>
+  </div>
+</section>
+
+<!-- ── STARTUP 3 STAGES ── -->
+<section class="section" id="startup">
+  <div class="section-inner">
+    <div class="section-label reveal">附錄三</div>
+    <h2 class="section-title reveal">創業者易經行動手冊</h2>
+    <p class="section-lead reveal">真正的創業者，不是做最多決定的人，而是最懂系統階段的人。三個卦象，三個階段，三種完全不同的行動邏輯。</p>
+    <div class="stage-track reveal">
+
+      <div class="stage-cell">
+        <div class="stage-num">第一階段</div>
+        <div class="stage-glyph">屯</div>
+        <div class="stage-name">建立期</div>
+        <div class="stage-focus">重點：生存</div>
+        <ul class="stage-items">
+          <li>核心任務：驗證需求</li>
+          <li>策略原則：建立最小可用結構</li>
+          <li>資源配置：集中而非分散</li>
+          <li>成功指標：系統能持續運行</li>
+        </ul>
+        <div class="stage-risk">
+          <div class="stage-risk-label">主要風險</div>
+          資源耗盡前沒有驗證核心假設
+        </div>
+      </div>
+
+      <div class="stage-cell">
+        <div class="stage-num">第二階段</div>
+        <div class="stage-glyph">需＋隨</div>
+        <div class="stage-name">成長期</div>
+        <div class="stage-focus">重點：進入市場</div>
+        <ul class="stage-items">
+          <li>核心任務：找到流量與商業模式</li>
+          <li>策略原則：順勢而非強攻</li>
+          <li>資源配置：投入已驗證路徑</li>
+          <li>成功指標：可重複的成長引擎</li>
+        </ul>
+        <div class="stage-risk">
+          <div class="stage-risk-label">主要風險</div>
+          錯判趨勢，把短期熱點當長期賽道
+        </div>
+      </div>
+
+      <div class="stage-cell">
+        <div class="stage-num">第三階段</div>
+        <div class="stage-glyph">益＋豐</div>
+        <div class="stage-name">擴張期</div>
+        <div class="stage-focus">重點：放大規模</div>
+        <ul class="stage-items">
+          <li>核心任務：提升效率，擴大規模</li>
+          <li>策略原則：系統化而非個人英雄</li>
+          <li>資源配置：建立自動化流程</li>
+          <li>成功指標：邊際成本持續下降</li>
+        </ul>
+        <div class="stage-risk">
+          <div class="stage-risk-label">主要風險</div>
+          在豐卦高峰期過度擴張，忽視轉折信號
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3 Mistakes -->
+    <div style="margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;" class="reveal">
+      <div style="background:var(--card); border:1px solid rgba(176,106,42,.3); border-radius:.4rem; padding:1.4rem;">
+        <div style="font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; color:var(--copper); margin-bottom:.6rem;">錯誤 ①</div>
+        <div style="font-family:'Noto Serif TC',serif; font-weight:700; color:#ede9e0; margin-bottom:.5rem;">太早擴張</div>
+        <div style="font-size:.8rem; color:var(--cream-dk);">未濟前進入豐，系統結構尚未穩固就放大規模，導致崩壞。</div>
+      </div>
+      <div style="background:var(--card); border:1px solid rgba(176,106,42,.3); border-radius:.4rem; padding:1.4rem;">
+        <div style="font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; color:var(--copper); margin-bottom:.6rem;">錯誤 ②</div>
+        <div style="font-family:'Noto Serif TC',serif; font-weight:700; color:#ede9e0; margin-bottom:.5rem;">拒絕調整</div>
+        <div style="font-size:.8rem; color:var(--cream-dk);">拒絕損卦的必要代價，固守舊結構不調整，最終系統僵化。</div>
+      </div>
+      <div style="background:var(--card); border:1px solid rgba(176,106,42,.3); border-radius:.4rem; padding:1.4rem;">
+        <div style="font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; color:var(--copper); margin-bottom:.6rem;">錯誤 ③</div>
+        <div style="font-family:'Noto Serif TC',serif; font-weight:700; color:#ede9e0; margin-bottom:.5rem;">忽略風險</div>
+        <div style="font-size:.8rem; color:var(--cream-dk);">忽略旅卦的流動風險，以為穩定可以持續，無法適應變動。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI PROMPTS ── -->
+<section class="section" id="prompts">
+  <div class="section-inner">
+    <div class="section-label reveal">附錄二</div>
+    <h2 class="section-title reveal">職場決策 AI 解卦指令範本</h2>
+    <p class="section-lead reveal">可直接用於 AI 解卦的標準提問格式，涵蓋六大職場情境類別。</p>
+    <div class="prompts-grid reveal">
+
+      <div class="prompt-group">
+        <div class="prompt-group-title"><span class="prompt-group-icon">💼</span>求職類</div>
+        <ul class="prompt-list">
+          <li>我是否適合轉職到目前這家公司？</li>
+          <li>這份新工作是否能帶來長期成長？</li>
+          <li>我應該留在現職還是離開？</li>
+        </ul>
+      </div>
+
+      <div class="prompt-group">
+        <div class="prompt-group-title"><span class="prompt-group-icon">🚀</span>創業類</div>
+        <ul class="prompt-list">
+          <li>現在是否適合創業？</li>
+          <li>我的商業模式是否已經成形？</li>
+          <li>合夥關係是否穩定？</li>
+        </ul>
+      </div>
+
+      <div class="prompt-group">
+        <div class="prompt-group-title"><span class="prompt-group-icon">📈</span>投資類</div>
+        <ul class="prompt-list">
+          <li>目前市場是否適合進場？</li>
+          <li>這個標的是否具備長期價值？</li>
+          <li>我應該短線還是長線操作？</li>
+        </ul>
+      </div>
+
+      <div class="prompt-group">
+        <div class="prompt-group-title"><span class="prompt-group-icon">🤝</span>職場關係類</div>
+        <ul class="prompt-list">
+          <li>我與主管的關係如何發展？</li>
+          <li>團隊內部是否存在結構問題？</li>
+          <li>是否適合接受新職位？</li>
+        </ul>
+      </div>
+
+      <div class="prompt-group">
+        <div class="prompt-group-title"><span class="prompt-group-icon">⚡</span>決策壓力類</div>
+        <ul class="prompt-list">
+          <li>現在是否該做重大決定？</li>
+          <li>這個選擇的風險結構如何？</li>
+          <li>是否應該延後行動？</li>
+        </ul>
+      </div>
+
+      <div class="prompt-group">
+        <div class="prompt-group-title"><span class="prompt-group-icon">🔄</span>轉型變動類</div>
+        <ul class="prompt-list">
+          <li>我是否應該轉換產業？</li>
+          <li>公司轉型是否成功？</li>
+          <li>現在是否是變革時機？</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── AUTHOR ── -->
+<section class="section" id="author">
+  <div class="section-inner">
+    <div class="section-label reveal">關於作者</div>
+    <div class="author-grid reveal">
+      <div>
+        <div class="author-mark">
+          <div class="author-mark-char">陳</div>
+          <div class="author-mark-sub">陳易生</div>
+        </div>
+      </div>
+      <div>
+        <div class="author-name">陳易生</div>
+        <div class="author-meta">1955年生於金門 ／ 輔仁大學大傳系</div>
+        <div class="author-bio">
+          <p>提出《時間相位易斷》動態決策模型，以天時 × 人事的雙軌系統解析事件結構；並設計《易經麻將》作為卦象教具，將古代象數轉化為現代可操作方法。</p>
+          <p>致力讓《易經》走出神秘、回到現實，成為人人皆可使用的「時間定位學」。學易的目的不是算命，而是定位——找到自己此刻所處的位置，理解事件正在運行的階段，看見未來可能發展的方向，然後做出更好的選擇。</p>
+        </div>
+        <div class="author-works">
+          <div class="author-works-label">著作</div>
+          <div class="works-cloud">
+            <span class="work-tag">《時間相位易斷》</span>
+            <span class="work-tag">《變局》</span>
+            <span class="work-tag">《人間六十四卦》</span>
+            <span class="work-tag">《生存教戰手部》</span>
+            <span class="work-tag">《時位》</span>
+            <span class="work-tag">《洛書之眼》</span>
+            <span class="work-tag">《萬劫青鸞》</span>
+            <span class="work-tag">《歸元》</span>
+            <span class="work-tag">《易鑑領道》</span>
+            <span class="work-tag">《山水之間》</span>
+            <span class="work-tag">《理解易經》</span>
+            <span class="work-tag">《問之書》</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="cta">
+  <div class="cta-eyebrow">窮則變，變則通，通則久</div>
+  <h2 class="cta-title reveal">人生最大的風險<br>不是遇到困難，而是誤判局勢</h2>
+  <p class="cta-sub reveal">許多失敗不是能力不足，而是時機錯置。<br>《易經》真正教給我們的，是如何與未來相處。</p>
+  <div class="cta-btns reveal">
+    <button class="btn-gold" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到頂部</button>
+    <a href="#hexagrams" class="btn-ghost">十六卦速查</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">AI解易經｜運用易經</div>
+      <p class="footer-tagline">
+        人工智慧系列 03 · 陳易生著<br>
+        把易經用在現實世界——事業、財富與決策篇
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-label">本冊章節</div>
+      <ul class="footer-links">
+        <li><a href="#chapters">第一章 領導者的乾坤智慧</a></li>
+        <li><a href="#chapters">第二章 創業者的屯卦智慧</a></li>
+        <li><a href="#chapters">第三章 需卦與訟卦</a></li>
+        <li><a href="#chapters">第四章 師卦：組織管理</a></li>
+        <li><a href="#chapters">第五章 謙隨臨三策略</a></li>
+        <li><a href="#chapters">第六章 財富卦組</a></li>
+        <li><a href="#chapters">第七章 AI解卦完整示範</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-label">快速導覽</div>
+      <ul class="footer-links">
+        <li><a href="#context">系列定位</a></li>
+        <li><a href="#hexagrams">十六卦精華</a></li>
+        <li><a href="#leadership">乾坤領導比較</a></li>
+        <li><a href="#startup">創業三階模型</a></li>
+        <li><a href="#prompts">AI解卦指令</a></li>
+        <li><a href="#author">作者陳易生</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 陳易生 · AI解易經｜人工智慧系列 03</span>
+    <span class="footer-series">理解 · 運用 · 超越</span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+// Mobile nav
+function toggleNav() {
+  nav.classList.toggle('open');
+}
+// Close nav on link click
+nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+// Chapter accordion
+function toggleCh(btn) {
+  const item = btn.closest('.ch-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.ch-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Scene tabs
+document.querySelectorAll('.scene-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.scene-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
